@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Study Smart - AI Tutor</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body style="font-family: Arial; padding: 20px;">
+
+  <h1>📘 Study Smart</h1>
+  <p>Your free AI Tutor for Classes 8–12</p>
+
+  <textarea id="question" placeholder="Ask your doubt..." style="width:100%;height:100px;"></textarea>
+  <br><br>
+  <button onclick="askAI()">Ask AI</button>
+
+  <h3>Answer:</h3>
+  <p id="answer"></p>
+
+  <script>
+    async function askAI() {
+      const q = document.getElementById("question").value;
+      document.getElementById("answer").innerText = "Thinking...";
+
+      const res = await fetch("https://api.allorigins.win/raw?url=" +
+        encodeURIComponent("https://duckduckgo.com/?q=" + q));
+
+      document.getElementById("answer").innerText =
+        "I suggest searching this topic: " + q;
+    }
+  </script>
+
+</body>
+</html>
